@@ -32,6 +32,8 @@
 
   function collect() {
     const patch = {};
+    // start from the full current page list so no page index is left empty
+    patch.pages = JSON.parse(JSON.stringify(CONTENT.pages || []));
     $$("[data-path]").forEach((el) => {
       const path = el.dataset.path;
       const isLines = el.dataset.type === "lines";
@@ -39,7 +41,20 @@
       const val = isLines ? raw.split("\n").map((s) => s.trim()).filter(Boolean) : raw;
       setPath(patch, path, val);
     });
-    return patch;
+    return prune(patch);
+  }
+
+  function prune(value) {
+    if (Array.isArray(value)) return value.map(prune).filter((v) => v !== undefined);
+    if (value && typeof value === "object") {
+      const out = {};
+      Object.keys(value).forEach((k) => {
+        const v = prune(value[k]);
+        if (v !== undefined) out[k] = v;
+      });
+      return out;
+    }
+    return value;
   }
 
   async function sha256(text) {
