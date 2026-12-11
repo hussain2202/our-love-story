@@ -232,7 +232,16 @@ if (qs.get("auto") === "unlock") {
   try {
     if (window.FB && FB.ready) {
       const overrides = await FB.loadContent();
-      if (overrides) FB.merge(CONTENT, overrides);
+      if (overrides) {
+        const byId = overrides.pagesById;
+        delete overrides.pagesById;
+        FB.merge(CONTENT, overrides);
+        if (byId) {
+          CONTENT.pages.forEach((page) => {
+            if (byId[page.id]) FB.merge(page, byId[page.id]);
+          });
+        }
+      }
     }
   } catch (e) {
     console.warn("content sync skipped", e);

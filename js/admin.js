@@ -32,14 +32,20 @@
 
   function collect() {
     const patch = {};
-    // start from the full current page list so no page index is left empty
-    patch.pages = JSON.parse(JSON.stringify(CONTENT.pages || []));
+    // pages are stored as a map keyed by page id: Firestore cannot store nested arrays
     $$("[data-path]").forEach((el) => {
       const path = el.dataset.path;
       const isLines = el.dataset.type === "lines";
       const raw = el.value;
       const val = isLines ? raw.split("\n").map((s) => s.trim()).filter(Boolean) : raw;
-      setPath(patch, path, val);
+      const m = path.match(/^pages\.(\d+)\.(.+)$/);
+      if (m) {
+        const page = (CONTENT.pages || [])[Number(m[1])];
+        if (!page) return;
+        setPath(patch, "pagesById." + page.id + "." + m[2], val);
+      } else {
+        setPath(patch, path, val);
+      }
     });
     return prune(patch);
   }
