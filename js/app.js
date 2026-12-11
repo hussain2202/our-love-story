@@ -1,7 +1,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const KEY = { lang: "ols.lang", answer: "ols.answer", unlocked: "ols.unlocked" };
-let LANG = localStorage.getItem(KEY.lang) || "en";
+let LANG = localStorage.getItem(KEY.lang) || "ar";
 const HTML_KEYS = ["heroTitle", "letterTitle", "pwTitle"];
 
 const t = (k) => (CONTENT.strings[LANG] && CONTENT.strings[LANG][k]) || CONTENT.strings.en[k] || "";
@@ -218,3 +218,9 @@ if (qs.get("page")) pageIndex = Math.min(CONTENT.pages.length - 1, Math.max(0, +
 applyLang();
 if (qs.get("screen")) setScreen(qs.get("screen"));
 if (localStorage.getItem(KEY.unlocked) === "1" && qs.get("screen") === "book") setScreen("book");
+if (qs.get("auto") === "unlock") {
+  setScreen("password");
+  const w = qs.get("word") || "ourstory";
+  $$("#pin input").forEach((inp, i) => { inp.value = w[i] || ""; });
+  tryUnlock();
+}

@@ -162,3 +162,22 @@ body[dir="rtl"] .qcard h2{font-family:var(--ar-serif);font-weight:700;line-heigh
   .nav-row{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,rgba(8,6,10,.9) 40%);padding:16px 0 10px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Arabic-first typography (RTL) ---------- */
+body[dir="rtl"]{font-family:var(--ar-sans)}
+body[dir="rtl"] .eyebrow,body[dir="rtl"] .brand-txt,body[dir="rtl"] .pill,body[dir="rtl"] .tiny{letter-spacing:0}
+body[dir="rtl"] .btn{letter-spacing:0;font-family:var(--ar-sans);font-weight:600;text-transform:none;font-size:14px}
+body[dir="rtl"] .btn-sm{font-weight:500;font-size:12px}
+body[dir="rtl"] .hero h1,body[dir="rtl"] .qcard h2,body[dir="rtl"] .serif{font-family:var(--ar-sans);font-weight:700;line-height:1.5}
+body[dir="rtl"] .hero h1{line-height:1.35}
+body[dir="rtl"] .letter-paper h2,body[dir="rtl"] .page h3{font-family:var(--ar-sans);font-weight:700;line-height:1.45}
+body[dir="rtl"] .letter-body,body[dir="rtl"] .page .body{font-family:var(--ar-serif);line-height:2.05}
+body[dir="rtl"] .script-line{font-family:var(--ar-serif);line-height:1.95;font-size:clamp(17px,1.5vw,21px)}
+body[dir="rtl"] .letter-sig{font-family:var(--ar-sans);font-weight:600;font-size:clamp(18px,1.8vw,24px);color:#7A2E3C}
+body[dir="rtl"] .pola .cap,body[dir="rtl"] .bigphoto .capbox .script,body[dir="rtl"] .script{font-family:var(--ar-sans);font-weight:600}
+body[dir="rtl"] .track .t{font-family:var(--ar-sans);font-weight:600}
+body[dir="rtl"] .book .for-name{font-family:var(--ar-sans);font-weight:600}
+body[dir="rtl"] .book .foil{letter-spacing:0;font-family:var(--ar-sans);font-weight:700}
+body[dir="rtl"] .step b{font-size:10px}
+body[dir="rtl"] .pin input{direction:ltr}
+body[dir="rtl"] .hero p,body[dir="rtl"] .letter-body,body[dir="rtl"] .page .body{text-align:right}
