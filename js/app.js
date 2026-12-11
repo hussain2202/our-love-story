@@ -212,6 +212,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* dev/QA hook: ?screen=letter|question|password|book&page=2&lang=ar */
+function startApp() {
 const qs = new URLSearchParams(location.search);
 if (qs.get("lang")) LANG = qs.get("lang");
 if (qs.get("page")) pageIndex = Math.min(CONTENT.pages.length - 1, Math.max(0, +qs.get("page")));
@@ -220,7 +221,21 @@ if (qs.get("screen")) setScreen(qs.get("screen"));
 if (localStorage.getItem(KEY.unlocked) === "1" && qs.get("screen") === "book") setScreen("book");
 if (qs.get("auto") === "unlock") {
   setScreen("password");
-  const w = qs.get("word") || "ourstory";
+  const w = qs.get("word") || "12/12/2026";
   $$("#pin input").forEach((inp, i) => { inp.value = w[i] || ""; });
   tryUnlock();
 }
+}
+
+/* Load saved content from Firestore (if reachable), then render. */
+(async function boot() {
+  try {
+    if (window.FB && FB.ready) {
+      const overrides = await FB.loadContent();
+      if (overrides) FB.merge(CONTENT, overrides);
+    }
+  } catch (e) {
+    console.warn("content sync skipped", e);
+  }
+  startApp();
+})();

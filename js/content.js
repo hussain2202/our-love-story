@@ -6,7 +6,7 @@ const CONTENT = {
   name: { en: "Alaa", ar: "آلاء" },
   coverTitle: { en: "OUR LOVE STORY", ar: "قصة حبنا" },
   // sha256 of the secret word. Default word: ourstory
-  passwordHash: "3529b5bf7eb01b6e2d63f3736dc30d2086cceab33b88ff7d9841fb28fd989b90",
+  passwordHash: "3d947380ca2730aad38f37d9946106382824181651a872aba7b537e271dc3224",
   strings: {
     en: {
       brand: "Our Love Story", locked: "Chapter I · Locked", steps: "Step {n} of 3",
