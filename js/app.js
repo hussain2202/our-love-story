@@ -222,7 +222,9 @@ if (localStorage.getItem(KEY.unlocked) === "1" && qs.get("screen") === "book") s
 if (qs.get("auto") === "unlock") {
   setScreen("password");
   const w = qs.get("word") || "12/12/2026";
-  $$("#pin input").forEach((inp, i) => { inp.value = w[i] || ""; });
+  const single = $("#pinInput");
+  if (single) single.value = w;
+  else $$("#pin input").forEach((inp, i) => { inp.value = w[i] || ""; });
   tryUnlock();
 }
 }

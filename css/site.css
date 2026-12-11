@@ -101,6 +101,7 @@ body[dir="rtl"] .qcard h2{font-family:var(--ar-serif);font-weight:700;line-heigh
 .divider b{width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
 /* password */
 .pin{display:flex;gap:clamp(8px,1.4vw,12px);justify-content:center;margin-top:18px}
+.pin input.wide{width:min(360px,78vw);letter-spacing:.2em;font-size:19px;padding:0 14px}
 .pin input{width:clamp(38px,6vw,58px);height:clamp(48px,7vw,60px);border-radius:12px;border:1px solid rgba(217,185,120,.3);background:rgba(255,255,255,.04);color:#FFF3D4;text-align:center;font-size:22px;outline:none;transition:.2s}
 .pin input:focus{border-color:rgba(242,220,168,.85);box-shadow:0 0 0 3px rgba(217,185,120,.14);background:rgba(217,185,120,.10)}
 .err{color:#F0B6C4;font-size:12.5px;letter-spacing:.06em;margin-top:14px;min-height:18px;text-align:center}

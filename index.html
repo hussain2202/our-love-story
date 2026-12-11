@@ -8,7 +8,7 @@
 <title>Our Love Story</title>
 <meta name="description" content="A story written just for you.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
 <div class="app">
@@ -139,14 +139,7 @@
           <div class="panel">
             <div class="eyebrow" style="font-size:10px;text-align:start" data-t="pwLabel"></div>
             <div class="pin" id="pin">
-              <input maxlength="1" inputmode="text" autocomplete="off" aria-label="1">
-              <input maxlength="1" inputmode="text" autocomplete="off" aria-label="2">
-              <input maxlength="1" inputmode="text" autocomplete="off" aria-label="3">
-              <input maxlength="1" inputmode="text" autocomplete="off" aria-label="4">
-              <input maxlength="1" inputmode="text" autocomplete="off" aria-label="5">
-              <input maxlength="1" inputmode="text" autocomplete="off" aria-label="6">
-              <input maxlength="1" inputmode="text" autocomplete="off" aria-label="7">
-              <input maxlength="1" inputmode="text" autocomplete="off" aria-label="8">
+              <input class="wide" id="pinInput" maxlength="24" inputmode="text" autocomplete="off" dir="ltr" aria-label="password">
             </div>
             <div class="err" id="pinErr"></div>
             <button class="btn btn-gold" id="btnUnlock" style="margin-top:10px" data-t="pwBtn"></button>
@@ -177,6 +170,6 @@
 <script src="js/content.js"></script>
 <script src="js/firebase.js?v=2"></script>
 <script src="js/telegram.js"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>
